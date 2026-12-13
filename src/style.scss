@@ -1,3 +1,22 @@
 $primary: #7c3aed;
-
 @import "bootstrap/scss/bootstrap";
+
+.pill-nav {
+    justify-content: center;
+    position: sticky;
+    top: 1rem;
+    z-index: 1030;
+    width: fit-content;
+    margin: 1rem auto 0;
+    background: #0d1117;
+    border-radius: 999px;
+    padding: .5rem 1.5rem;
+}
+
+@include media-breakpoint-down(lg) {
+    .pill-nav {
+        width: auto;
+        margin: 1rem;
+        border-radius: 1.5rem;
+    }
+}
