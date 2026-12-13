@@ -8,6 +8,6 @@
 </head>
 <body>
 
-  <script type="module" src="assets/main.js"></script>
+<script type="module" src="assets/main.js"></script>
 </body>
 </html>
