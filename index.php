@@ -13,7 +13,7 @@ function e($text) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luks – Homepage</title>
+  <title>Luks_Page</title>
   <link rel="icon" href="img/logo.png">
   <link rel="stylesheet" href="assets/main.css">
 </head>
@@ -30,7 +30,7 @@ function e($text) {
 </nav>
 
 <!--Carousel-->
-<div id="carouselFade" class="carousel slide carousel-fade mt-4" data-bs-ride="carousel">
+<div id="carouselFade" class="carousel slide carousel-fade mt-4">
   <div class="carousel-inner">
     <div class="carousel-item active">
       <img src="img/carousel/yt.png" class="d-block w-100" alt="~/youtube">
