@@ -19,6 +19,7 @@ require __DIR__ . '/includes/db.php';
     <a class="nav-link" href="#about">Über mich</a>
     <a class="nav-link" href="#projects">Projekte</a>
     <a class="nav-link" href="#faq">FaQ</a>
+    <a class="nav-link" href="#contact">Kontakt</a>
   </div>
 </div><br>
 
@@ -158,6 +159,37 @@ while($row = mysqli_fetch_object($ergebnis))
   </div>
 </div><br>
 <?php } ?>
+</div>
+
+<!--Contact-->
+<div id="contact" class="container py-5">
+  <h2 class="fw-bold font-luks mb-3">Kontakt</h2>
+
+  <?php if (isset($_GET['sent'])) { ?>
+    <div class="alert alert-success">Deine Nachricht wurde versendet</div>
+  <?php } elseif (isset($_GET['error'])) { ?>
+    <div class="alert alert-danger">Bitte füll alle Felder aus</div>
+  <?php } ?>
+
+  <form action="contact.php" method="post">
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input type="text" class="form-control" id="name" name="name" maxlength="100" required>
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">E-Mail</label>
+      <input type="email" class="form-control" id="email" name="email" maxlength="255" required>
+    </div>
+    <div class="mb-3">
+      <label for="message" class="form-label">Nachricht</label>
+      <textarea class="form-control" id="message" name="message" rows="5" maxlength="2000" required></textarea>
+    </div>
+
+    <!-- Honeypot: invisible for humans, bots fill it in -->
+    <input type="text" name="website" class="d-none" tabindex="-1" autocomplete="off">
+
+    <button type="submit" class="btn btn-primary">Senden</button>
+  </form>
 </div>
 
 <script type="module" src="assets/main.js"></script>
