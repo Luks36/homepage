@@ -9,6 +9,10 @@
 $primary: #5526a5;
 @import "bootstrap/scss/bootstrap";
 
+html {
+    scroll-padding-top: 6rem;
+}
+
 .pill-nav {
     justify-content: center;
     position: sticky;
@@ -19,6 +23,11 @@ $primary: #5526a5;
     background: #0d1117;
     border-radius: 999px;
     padding: .5rem 1.5rem;
+
+    .navbar-nav {
+        flex-direction: row;
+        gap: 1rem;
+    }
 }
 
 .font-luks {
