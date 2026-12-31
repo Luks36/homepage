@@ -16,9 +16,9 @@ require __DIR__ . '/includes/db.php';
 <!--Navigation-->
 <div class="navbar navbar-expand-lg pill-nav shadow-lg fixed-top" data-bs-theme="dark">
   <div class="navbar-nav">
-    <a class="nav-link active" aria-current="page" href="#about">Über mich</a>
+    <a class="nav-link" href="#about">Über mich</a>
     <a class="nav-link" href="#projects">Projekte</a>
-    <a class="nav-link" href="#">Pricing</a>
+    <a class="nav-link" href="#faq">FaQ</a>
   </div>
 </div><br>
 
@@ -56,6 +56,11 @@ require __DIR__ . '/includes/db.php';
   <p>Ich schneide Videos, bastle an VFX, mache YouTube-Videos und streame auf Twitch. Wenn ich nicht gerade cutte, code ich: Websites, Tools oder kleine Spiele :)</p>
   <p>Hier findest du meine Projekte. Viel Spaß beim Durchschauen >.<</p>
 </div>
+  
+<!--Project_Title-->
+<div id="projects" class="px-5 font-luks">
+  <h2 class="fw-bold">Meine Projekte</h2>
+</div><br>
 
 <!--Projects_Filter-->
 <div class="container">
@@ -76,7 +81,7 @@ require __DIR__ . '/includes/db.php';
 </div><br>
 
 <!--Projects-->
-<div id="projects" class="container">
+<div class="container">
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
   <?php
   if(isset($_GET["type"])) {
@@ -128,6 +133,30 @@ while($row = mysqli_fetch_object($ergebnis))
     </div>
   </div>
 </div>
+<?php } ?>
+</div>
+
+<!--FaQ-->
+<div id="faq" class="container py-5">
+  <h2 class="fw-bold font-luks">Fragen und Antworten</h2>
+<?php
+$ergebnis = mysqli_query($db, "SELECT * from faq");
+while($row = mysqli_fetch_object($ergebnis))
+{ ?>
+<div class="accordion" id="accordionExample">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#<?= $row->f_id ?>" aria-expanded="true" aria-controls="<?= $row->f_id ?>">
+        <?= $row-> f_question ?>
+      </button>
+    </h2>
+    <div id="<?= $row->f_id ?>" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        <?= $row->f_answer ?>
+      </div>
+    </div>
+  </div>
+</div><br>
 <?php } ?>
 </div>
 
