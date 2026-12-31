@@ -1,3 +1,7 @@
+<?php
+require __DIR__ . '/includes/db.php';
+?>
+
 <!DOCTYPE html>
 <html lang="de" data-bs-theme="dark">
 <head>
@@ -12,8 +16,8 @@
 <!--Navigation-->
 <div class="navbar navbar-expand-lg pill-nav shadow-lg fixed-top" data-bs-theme="dark">
   <div class="navbar-nav">
-    <a class="nav-link active" aria-current="page" href="about">Über mich</a>
-    <a class="nav-link" href="projects">Projekte</a>
+    <a class="nav-link active" aria-current="page" href="#about">Über mich</a>
+    <a class="nav-link" href="#projects">Projekte</a>
     <a class="nav-link" href="#">Pricing</a>
   </div>
 </div><br>
@@ -53,8 +57,79 @@
   <p>Hier findest du meine Projekte. Viel Spaß beim Durchschauen >.<</p>
 </div>
 
-<!--Projects-->
+<!--Projects_Filter-->
+<div class="container">
+<div class="dropdown">
+  <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Filter
+  </button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="index.php">Filter entfernen</a></li>
+    <?php
+    $ergebnis = mysqli_query($db, "SELECT * from types");
+    while($row = mysqli_fetch_object($ergebnis))
+    { ?>
+    <li><a class="dropdown-item" href="index.php?type=<?= $row->t_id ?>#projects"><?= $row->t_name ?></a></li>
+    <?php } ?>
+ </ul>
+</div>
+</div><br>
 
+<!--Projects-->
+<div id="projects" class="container">
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+  <?php
+  if(isset($_GET["type"])) {
+    $type = (int)$_GET["type"];
+    $ergebnis = mysqli_query($db, "SELECT * from projects where p_type = $type");
+  }
+  else {
+    $ergebnis = mysqli_query($db, "SELECT * from projects");
+  }
+  while($row = mysqli_fetch_object($ergebnis)) {
+  $bild = "img/cards/$row->p_id.png";
+  if(!file_exists("img/cards/$row->p_id.png")) {
+    $bild = "img/cards/not_found.png";
+  }
+  ?>
+    <div class="col">
+    <div class="card h-100">
+      <img src="<?= $bild ?>" class="card-img-top" alt="...">
+        <div class="card-body">
+        <h5 class="card-title"><?= $row->p_name ?></h5>
+        <p class="card-text"><?= $row->p_note ?></p>
+        <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#<?= $row->p_id ?>">Mehr Informationen</a>
+      </div>
+    </div>
+  </div>
+  <?php } ?>
+</div>
+</div>
+
+<!--Modal-->
+<div>
+<?php
+$ergebnis = mysqli_query($db, "SELECT * from projects");
+while($row = mysqli_fetch_object($ergebnis))
+{ ?>
+<div class="modal fade" id="<?= $row->p_id ?>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><?= $row->p_name ?></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <?= $row->p_description ?>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Schließen</button>
+      </div>
+    </div>
+  </div>
+</div>
+<?php } ?>
+</div>
 
 <script type="module" src="assets/main.js"></script>
 </body>
